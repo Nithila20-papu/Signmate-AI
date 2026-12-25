@@ -610,6 +610,25 @@ with live_tab:
     left, right = st.columns([1.5, 1], gap="large")
 
     with left:
+        rtc_configuration = {
+            "iceServers": [
+                {
+                    "urls": [
+                        "stun:stun.l.google.com:19302"
+                    ]
+                },
+                {
+                    "urls": [
+                        "turn:aws-global-1.c.rstream.io:3478?transport=udp",
+                        "turn:aws-global-1.c.rstream.io:3478?transport=tcp",
+                        "turns:aws-global-1.c.rstream.io:5349?transport=udp",
+                        "turns:aws-global-1.c.rstream.io:5349?transport=tcp"
+                    ],
+                    "username": st.secrets["RSTREAM_TURN_USERNAME"],
+                    "credential": st.secrets["RSTREAM_TURN_CREDENTIAL"]
+                }
+            ]
+        }
 
         ctx = webrtc_streamer(
             key="signmate-final-test",
@@ -620,15 +639,7 @@ with live_tab:
                 "audio": False
             },
             async_processing=True,
-            rtc_configuration={
-                "iceServers": [
-                    {
-                        "urls": [
-                            "stun:stun.l.google.com:19302"
-                        ]
-                    }
-                ]
-            }
+            rtc_configuration=rtc_configuration
         )
 
         st.caption(
