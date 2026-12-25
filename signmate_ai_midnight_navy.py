@@ -620,24 +620,15 @@ with live_tab:
                 "audio": False
             },
             async_processing=True,
-            rtc_configuration = {
-    "iceServers": [
-        {
-            "urls": [
-                "stun:stun.l.google.com:19302"
-            ]
-        },
-        {
-            "urls": [
-                "turn:aws-global-1.c.rstream.io:3478?transport=udp",
-                "turn:aws-global-1.c.rstream.io:3478?transport=tcp",
-                "turns:aws-global-1.c.rstream.io:5349?transport=tcp"
-            ],
-            "username": st.secrets["RSTREAM_TURN_USERNAME"],
-            "credential": st.secrets["RSTREAM_TURN_CREDENTIAL"]
-        }
-    ]
-}       
+            rtc_configuration={
+                "iceServers": [
+                    {
+                        "urls": [
+                            "stun:stun.l.google.com:19302"
+                        ]
+                    }
+                ]
+            }
         )
 
         st.caption(
